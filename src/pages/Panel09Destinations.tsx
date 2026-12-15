@@ -64,16 +64,6 @@ export function Panel09Destinations() {
     window.addEventListener('keydown', onKeyDown);
     return () => window.removeEventListener('keydown', onKeyDown);
   }, [lightboxImg]);
-  const [failedImages, setFailedImages] = useState<Record<string, boolean>>({});
-
-  useEffect(() => {
-    if (!lightboxImg) return;
-    const onKeyDown = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') setLightboxImg(null);
-    };
-    window.addEventListener('keydown', onKeyDown);
-    return () => window.removeEventListener('keydown', onKeyDown);
-  }, [lightboxImg]);
 
   const filteredClusters = useMemo(() => {
     if (clusterFilter === 'all') return RESORT_CLUSTERS_Q1_2026;

@@ -1,5 +1,4 @@
 import { useState } from 'react';
-import { useState } from 'react';
 import {
   Bar,
   BarChart,
@@ -22,7 +21,6 @@ import {
 
 export function Panel05Capacity() {
   const { lang } = useApp();
-  const [imgError, setImgError] = useState(false);
   const [imgError, setImgError] = useState(false);
 
   const capacityTrajectory = [
