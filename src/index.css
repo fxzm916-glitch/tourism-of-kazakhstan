@@ -1,0 +1,68 @@
+@import "tailwindcss";
+
+@theme {
+  --font-serif: "Cormorant Garamond", Georgia, serif;
+  --font-sans: "Manrope", -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace;
+
+  --color-plum: #241A2E;
+  --color-aubergine: #39283F;
+  --color-burgundy: #672F46;
+  --color-coral: #E07A68;
+  --color-rose: #C69A9A;
+  --color-ivory: #F7F3ED;
+  --color-soft-white: #FFFFFF;
+  --color-charcoal: #25252B;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    font-family: var(--font-sans);
+    color: #25252B;
+    background-color: #FFFFFF;
+  }
+
+  h1, h2, h3, h4, .font-editorial {
+    font-family: var(--font-serif);
+  }
+
+  .font-stats {
+    font-family: var(--font-mono);
+    font-variant-numeric: tabular-nums;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+    *, *::before, *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.swiss-hairline {
+  border-color: rgba(36, 26, 46, 0.11);
+}
+
+.swiss-grid-bg {
+  background-image:
+    linear-gradient(to right, rgba(36, 26, 46, 0.035) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(36, 26, 46, 0.035) 1px, transparent 1px);
+  background-size: 48px 48px;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}

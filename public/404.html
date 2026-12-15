@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Redirecting — Tourism of Kazakhstan</title>
+    <script>
+      (function () {
+        var loc = window.location;
+        if (loc.hash) return;
+        var path = loc.pathname || '/';
+        var search = loc.search && loc.search.charAt(0) === '?' ? loc.search : '';
+        var segments = path.split('/').filter(Boolean);
+        var isGhPagesProject = loc.hostname.endsWith('.github.io') && segments.length > 0;
+        var base = isGhPagesProject ? '/' + segments[0] + '/' : '/';
+        var subSegments = isGhPagesProject ? segments.slice(1) : segments;
+        var allowedRoutes = ['stars', 'brands', 'capacity', 'awards', 'eco', 'halal', 'destinations', 'economy'];
+        var route = subSegments.length > 0 && allowedRoutes.indexOf(subSegments[0]) !== -1 ? subSegments[0] : '';
+        loc.replace(base + search + '#/' + route);
+      })();
+    </script>
+  </head>
+  <body></body>
+</html>
